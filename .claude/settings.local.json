@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//mnt/c/Users/Brian/Pelletpro/**)",
+      "Bash(npm run *)",
+      "Bash(cat /mnt/c/Users/Brian/Pelletpro/frontend.log)",
+      "mcp__Claude_Preview__preview_start",
+      "PowerShell(docker --version 2>&1)"
+    ]
+  }
+}

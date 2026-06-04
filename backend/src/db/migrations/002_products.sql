@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS products (
+  id              SERIAL PRIMARY KEY,
+  sku             VARCHAR(100) UNIQUE NOT NULL,
+  title           VARCHAR(255) NOT NULL,
+  description     TEXT,
+  brand           VARCHAR(255),
+  category        VARCHAR(255),
+  price_ht        DECIMAL(10,2) NOT NULL,
+  sale_price_ht   DECIMAL(10,2) NOT NULL,
+  tva_rate        DECIMAL(5,2) DEFAULT 20.00,
+  stock           INTEGER DEFAULT 0,
+  stock_alert     INTEGER DEFAULT 5,
+  total_sold      INTEGER DEFAULT 0,
+  website_url     VARCHAR(500),
+  supplier_url    VARCHAR(500),
+  image_url       VARCHAR(500),
+  is_active       BOOLEAN DEFAULT true,
+  created_at      TIMESTAMP DEFAULT NOW(),
+  updated_at      TIMESTAMP DEFAULT NOW()
+);
