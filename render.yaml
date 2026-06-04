@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: pelletpro-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pelletpro-db
+          property: connectionString
+      - key: FRONTEND_URL
+        value: https://pelletpro-frontend.onrender.com
+      - key: COMPANY_NAME
+        value: Partenaire Pellet
+      - key: COMPANY_ADDRESS
+        value: Rue Ellen Mac Atthur
+      - key: COMPANY_CITY
+        value: "62700, Bruay-La-Buissiere"
+      - key: COMPANY_PHONE
+        value: "06 28 63 18 52"
+      - key: COMPANY_EMAIL
+        value: contact@partenairepellet.com
+      - key: COMPANY_IBAN
+        value: "FR76 1759 8000 0100 0305 2659 183"
+      - key: COMPANY_BIC
+        value: LYDIFRP2XXX
+
+  - type: web
+    name: pelletpro-frontend
+    runtime: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: ./frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://pelletpro-backend.onrender.com/api
+
+databases:
+  - name: pelletpro-db
+    plan: free
+    databaseName: pelletpro
+    user: pellet
